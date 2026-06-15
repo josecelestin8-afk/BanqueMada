@@ -5,7 +5,7 @@ header("Content-Type: application/json");
 
 require_once "config/connexion.php";
 
-$sql = "SELECT * FROM client_bancaire ORDER BY numCompte";
+$sql = "SELECT * FROM client_bancaire ORDER BY id DESC";
 
 $result = $conn->query($sql);
 

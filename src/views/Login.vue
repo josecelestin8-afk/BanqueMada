@@ -37,10 +37,10 @@
 
         <!-- FORMULAIRE DE CONNEXION -->
         <form v-if="activeTab === 'login'" @submit.prevent="connexion" class="login-form">
-          <!-- Champ Login -->
+          <!-- Champ Email ou Nom d'utilisateur -->
           <div class="input-group-modern">
             <div class="input-icon">
-              <i class="fas fa-user"></i>
+              <i class="fas fa-envelope"></i>
             </div>
             <div class="input-field">
               <input
@@ -49,7 +49,7 @@
                 required
                 autocomplete="username"
               />
-              <label>Nom d'utilisateur</label>
+              <label>Email ou Nom d'utilisateur</label>
               <span class="input-border"></span>
             </div>
           </div>
@@ -101,9 +101,8 @@
           </button>
         </form>
 
-        <!-- FORMULAIRE D'INSCRIPTION -->
+        <!-- FORMULAIRE D'INSCRIPTION (inchangé) -->
         <form v-if="activeTab === 'register'" @submit.prevent="inscription" class="login-form">
-          <!-- Champ Nom complet -->
           <div class="input-group-modern">
             <div class="input-icon">
               <i class="fas fa-user-circle"></i>
@@ -119,7 +118,6 @@
             </div>
           </div>
 
-          <!-- Champ Email -->
           <div class="input-group-modern">
             <div class="input-icon">
               <i class="fas fa-envelope"></i>
@@ -135,7 +133,6 @@
             </div>
           </div>
 
-          <!-- Champ Login -->
           <div class="input-group-modern">
             <div class="input-icon">
               <i class="fas fa-user"></i>
@@ -151,7 +148,6 @@
             </div>
           </div>
 
-          <!-- Champ Mot de passe -->
           <div class="input-group-modern">
             <div class="input-icon">
               <i class="fas fa-lock"></i>
@@ -174,7 +170,6 @@
             </div>
           </div>
 
-          <!-- Champ Confirmation mot de passe -->
           <div class="input-group-modern">
             <div class="input-icon">
               <i class="fas fa-lock"></i>
@@ -190,7 +185,6 @@
             </div>
           </div>
 
-          <!-- Bouton d'inscription -->
           <button type="submit" class="login-btn" :disabled="registerLoading">
             <span v-if="!registerLoading">
               <i class="fas fa-user-plus"></i> Créer mon compte
@@ -309,7 +303,6 @@ export default defineComponent({
     },
 
     async inscription() {
-      // Validation
       if (!this.registerData.nom || !this.registerData.email || !this.registerData.login || !this.registerData.password) {
         this.showMessage("Veuillez remplir tous les champs", "error");
         return;
@@ -344,7 +337,10 @@ export default defineComponent({
 
         if (response.data.success) {
           this.showMessage(response.data.message, "success");
-          // Réinitialiser le formulaire
+
+          // Sauvegarder le login pour la connexion
+          const savedLogin = this.registerData.login;
+
           this.registerData = {
             nom: "",
             email: "",
@@ -352,10 +348,10 @@ export default defineComponent({
             password: "",
             confirmPassword: ""
           };
-          // Basculer vers la connexion après 2 secondes
+
           setTimeout(() => {
             this.activeTab = "login";
-            this.username = this.registerData.login;
+            this.username = savedLogin;
           }, 2000);
         } else {
           this.showMessage(response.data.message, "error");
@@ -393,6 +389,7 @@ export default defineComponent({
 </script>
 
 <style scoped>
+/* Tous les styles restent identiques */
 /* Reset et base */
 .login-container {
   min-height: 100vh;

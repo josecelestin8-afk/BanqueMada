@@ -14,9 +14,10 @@ $password = $data["password"] ?? "";
 // Échapper les caractères spéciaux pour éviter les injections SQL
 $login = $conn->real_escape_string($login);
 
-$sql = "SELECT * FROM utilisateur
-        WHERE login='$login'
-        AND password='$password'";
+// Modifier la requête pour accepter soit le login soit l'email
+$sql = "SELECT * FROM utilisateur 
+        WHERE (login = '$login' OR email = '$login')
+        AND password = '$password'";
 
 $result = $conn->query($sql);
 
@@ -28,6 +29,7 @@ if ($result && $result->num_rows > 0) {
         "success" => true,
         "message" => "Connexion réussie",
         "user" => [
+            "id" => $user["id"],
             "login" => $user["login"],
             "nom" => $user["nom"] ?? $user["login"],
             "email" => $user["email"] ?? "",
@@ -39,7 +41,7 @@ if ($result && $result->num_rows > 0) {
 
     echo json_encode([
         "success" => false,
-        "message" => "Login ou mot de passe incorrect"
+        "message" => "Email/Login ou mot de passe incorrect"
     ]);
 
 }

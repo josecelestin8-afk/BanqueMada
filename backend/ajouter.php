@@ -20,8 +20,13 @@ if ($nom === "") {
     exit;
 }
 
-/* ✔ numCompte automatique */
-$numCompte = "CP" . date("Y") . rand(1000, 9999);
+$numCompte = sprintf(
+    "%03d-%03d-%03d-%03d",
+    rand(0, 999),
+    rand(0, 999),
+    rand(0, 999),
+    rand(0, 999)
+);
 
 /* ✔ PREPARED STATEMENT (SECURISÉ) */
 $stmt = $conn->prepare("

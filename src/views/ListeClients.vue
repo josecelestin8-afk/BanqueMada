@@ -53,6 +53,7 @@
           <table class="table table-modern">
             <thead>
               <tr>
+                <th>Id</th>
                 <th>Numéro de Compte</th>
                 <th>Nom</th>
                 <th>Solde (Ar)</th>
@@ -62,6 +63,7 @@
             </thead>
             <tbody>
               <tr v-for="c in paginatedClients" :key="c.numCompte">
+                <td class="fw-bold">{{ c.id }}</td>
                 <td class="fw-bold">{{ c.numCompte }}</td>
                 <td>
                   {{ c.nom }}
@@ -155,7 +157,7 @@
         <div class="modal-content modern-modal">
           <div class="modal-header">
             <h5 class="modal-title">
-              <i class="fas fa-edit text-warning"></i>
+              <i class="fas fa-edit text-success"></i>
               Modifier client
             </h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -163,7 +165,8 @@
           <div class="modal-body">
             <div class="mb-3">
               <label class="form-label fw-bold">
-                <i class="fas fa-user"></i> Nom du client
+                <!-- <i class="fas fa-user"></i>  -->
+                Nom du client
               </label>
               <input
                 v-model="editClient.nom"
@@ -177,7 +180,8 @@
             </div>
             <div class="mb-3">
               <label class="form-label fw-bold">
-                <i class="fas fa-money-bill-wave"></i> Solde (Ar)
+                <!-- <i class="fas fa-money-bill-wave"></i>  -->
+                Solde (Ar)
               </label>
               <input
                 v-model="editClient.solde"
@@ -703,17 +707,17 @@ export default defineComponent({
 
 .obs-insuffisant {
   background: #fee;
-  color: #dc3545;
+  color: #000000;
 }
 
 .obs-moyen {
   background: #fff3cd;
-  color: #ffc107;
+  color: #000000;
 }
 
 .obs-eleve {
   background: #d4edda;
-  color: #28a745;
+  color: #000000;
 }
 
 .btn-action {
@@ -732,7 +736,7 @@ export default defineComponent({
 }
 
 .btn-edit:hover {
-  background: #ff9800;
+  background: #04a652;
   transform: scale(1.1);
 }
 
