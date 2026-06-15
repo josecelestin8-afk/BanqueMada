@@ -33,12 +33,7 @@
         <div class="search-section">
           <div class="input-group">
             <span class="input-group-text"><i class="fas fa-search"></i></span>
-            <input
-              v-model="search"
-              type="text"
-              class="form-control"
-              placeholder="Rechercher par nom..."
-            />
+            <input v-model="search" type="text" class="form-control" placeholder="Rechercher par nom..." />
             <button v-if="search" class="btn btn-outline-secondary" @click="clearSearch">
               <i class="fas fa-times"></i>
             </button>
@@ -79,18 +74,10 @@
                   </span>
                 </td>
                 <td>
-                  <button
-                    class="btn-action btn-edit"
-                    @click="openEdit(c)"
-                    title="Modifier"
-                  >
+                  <button class="btn-action btn-edit" @click="openEdit(c)" title="Modifier">
                     <i class="fas fa-edit"></i>
                   </button>
-                  <button
-                    class="btn-action btn-delete"
-                    @click="openDelete(c)"
-                    title="Supprimer"
-                  >
+                  <button class="btn-action btn-delete" @click="openDelete(c)" title="Supprimer">
                     <i class="fas fa-trash"></i>
                   </button>
                 </td>
@@ -124,12 +111,8 @@
                   <i class="fas fa-angle-left"></i>
                 </button>
               </li>
-              <li
-                class="page-item"
-                v-for="page in displayedPages"
-                :key="page"
-                :class="{ active: currentPage === page }"
-              >
+              <li class="page-item" v-for="page in displayedPages" :key="page"
+                :class="{ active: currentPage === page }">
                 <button class="page-link" @click="goToPage(page)">
                   {{ page }}
                 </button>
@@ -168,12 +151,8 @@
                 <!-- <i class="fas fa-user"></i>  -->
                 Nom du client
               </label>
-              <input
-                v-model="editClient.nom"
-                class="form-control modern-input"
-                placeholder="Saisir le nom"
-                :class="{ 'is-invalid': editError.nom }"
-              />
+              <input v-model="editClient.nom" class="form-control modern-input" placeholder="Saisir le nom"
+                :class="{ 'is-invalid': editError.nom }" />
               <div class="invalid-feedback" v-if="editError.nom">
                 {{ editError.nom }}
               </div>
@@ -183,13 +162,8 @@
                 <!-- <i class="fas fa-money-bill-wave"></i>  -->
                 Solde (Ar)
               </label>
-              <input
-                v-model="editClient.solde"
-                type="number"
-                class="form-control modern-input"
-                placeholder="Saisir le solde"
-                :class="{ 'is-invalid': editError.solde }"
-              />
+              <input v-model="editClient.solde" type="number" class="form-control modern-input"
+                placeholder="Saisir le solde" :class="{ 'is-invalid': editError.solde }" />
               <div class="invalid-feedback" v-if="editError.solde">
                 {{ editError.solde }}
               </div>
@@ -244,6 +218,7 @@ import axios from "axios";
 import { Modal } from "bootstrap";
 
 interface Client {
+  id: number;
   numCompte: number;
   nom: string;
   solde: number;
@@ -518,13 +493,13 @@ export default defineComponent({
   display: flex;
   align-items: center;
   gap: 15px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .stat-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
 }
 
 .stat-icon {
@@ -556,7 +531,7 @@ export default defineComponent({
   background: white;
   border-radius: 15px;
   padding: 25px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
 .card-header-custom {
@@ -591,8 +566,13 @@ export default defineComponent({
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Alertes */
@@ -602,7 +582,7 @@ export default defineComponent({
   padding: 15px 20px;
   font-weight: 500;
   animation: slideInRight 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .alert-success {
@@ -628,6 +608,7 @@ export default defineComponent({
     opacity: 0;
     transform: translateX(100%);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -659,13 +640,13 @@ export default defineComponent({
 
 .table-modern tbody tr {
   background: white;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   transition: transform 0.3s ease;
 }
 
 .table-modern tbody tr:hover {
   transform: translateX(5px);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .table-modern td {
@@ -808,6 +789,7 @@ export default defineComponent({
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
