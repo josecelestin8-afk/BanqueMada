@@ -50,8 +50,7 @@ pipeline {
                     sh '''
                         ssh -o StrictHostKeyChecking=accept-new \
                         univtol@$UBUNTU_HOST \
-                        "sudo mkdir -p $APP_DIR &&
-                         sudo chown univtol:univtol $APP_DIR"
+                        "mkdir -p $APP_DIR"
                     '''
                 }
             }
