@@ -85,7 +85,7 @@ export default defineComponent({
   methods: {
     async chargerBilan() {
       try {
-        const response = await axios.get("http://localhost:8000/bilan.php");
+        const response = await axios.get("/api/bilan.php");
 
         this.total = Number(response.data.total);
         this.minimum = Number(response.data.minimum);
