@@ -167,7 +167,7 @@ export default defineComponent({
 
       try {
         const response = await axios.post(
-          "http://localhost:8000/ajouter.php",
+          "/api/ajouter.php",
           {
             nom: this.nom.trim(),
             solde: Number(this.soldeInput),
