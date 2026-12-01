@@ -315,7 +315,7 @@ export default defineComponent({
     async loadClients() {
       this.loading = true;
       try {
-        const res = await axios.get("http://localhost:8000/liste.php");
+        const res = await axios.get("/api/liste.php");
         this.clients = res.data;
       } catch (error) {
         this.showMessage("❌ Erreur de chargement des clients", "alert-danger");
@@ -395,7 +395,7 @@ export default defineComponent({
       this.updateLoading = true;
       try {
         const res = await axios.post(
-          "http://localhost:8000/modifier.php",
+          "/api/modifier.php",
           this.editClient
         );
 
@@ -428,7 +428,7 @@ export default defineComponent({
       this.deleteLoading = true;
       try {
         const res = await axios.post(
-          "http://localhost:8000/supprimer.php",
+          "/api/supprimer.php",
           { numCompte: this.deleteClient.numCompte }
         );
 
