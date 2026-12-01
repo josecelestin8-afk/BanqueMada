@@ -274,7 +274,7 @@ export default defineComponent({
       this.message = "";
 
       try {
-        const response = await axios.post("http://localhost:8000/login.php", {
+        const response = await axios.post("/api/login.php", {
           login: this.username,
           password: this.password,
         });
@@ -327,7 +327,7 @@ export default defineComponent({
       this.message = "";
 
       try {
-        const response = await axios.post("http://localhost:8000/register.php", {
+        const response = await axios.post("/api/register.php", {
           nom: this.registerData.nom,
           email: this.registerData.email,
           login: this.registerData.login,
